@@ -514,9 +514,179 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--spike)}
 @media(max-width:960px){.theme-gallery.agents{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:690px){.theme-gallery.agents{grid-template-columns:repeat(3,minmax(0,1fr))}.theme-choice .theme-swatch{min-height:78px}}
 @media(max-width:440px){.theme-gallery.agents{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-choice .theme-swatch{min-height:77px}}
+/* Ambient theme layers sit outside the playable interface. */
+.site-atmosphere{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.75;contain:strict}
+.site-atmosphere::before,.site-atmosphere::after{content:"";position:absolute;inset:-12%;pointer-events:none;transform-origin:center;animation:none}
+.site-atmosphere::before{background:var(--atmosphere);opacity:var(--atmosphere-ink,.67)}
+.site-atmosphere::after{background:var(--atmosphere-detail);opacity:var(--atmosphere-spark,.52)}
+:root[data-atmosphere] .site-atmosphere::before{animation:var(--atmosphere-motion) var(--atmosphere-time,15s) ease-in-out infinite}
+:root[data-atmosphere] .site-atmosphere::after{animation:var(--atmosphere-detail-motion,ambient-breathe) var(--atmosphere-detail-time,13s) ease-in-out infinite}
+:root[data-active-page]:not([data-active-page="home"]) .site-atmosphere{opacity:.37}
+.top,main.wrap,footer.wrap{position:relative;z-index:1}
+:root{
+ --atmosphere:radial-gradient(ellipse at 58% 21%,#81a1cf29,transparent 55%),repeating-linear-gradient(133deg,transparent 0 107px,#839bbd18 108px 109px,transparent 110px 143px);
+ --atmosphere-detail:radial-gradient(ellipse at 87% 74%,#51678332,transparent 39%);
+ --atmosphere-motion:ambient-graphite;
+}
+:root[data-theme="light"]{
+ --atmosphere:radial-gradient(ellipse at 14% 29%,#ffffffcf,transparent 53%),linear-gradient(126deg,transparent 48%,#91a9d05c 48.3% 49.3%,transparent 49.8%);
+ --atmosphere-detail:repeating-linear-gradient(127deg,transparent 0 119px,#8aa0c03b 120px 121px,transparent 122px 166px);
+ --atmosphere-motion:ambient-light;--atmosphere-time:19s;--atmosphere-detail-motion:ambient-light-lines;
+}
+:root[data-theme="viper"]{
+ --atmosphere:radial-gradient(ellipse at 20% 79%,#4fb27b6c,transparent 49%),radial-gradient(ellipse at 76% 17%,#a9f26343,transparent 38%),radial-gradient(ellipse at 84% 89%,#70a65456,transparent 50%);
+ --atmosphere-detail:radial-gradient(circle,#c9ffad88 0 1px,transparent 2px) 0 0/83px 71px,radial-gradient(circle,#4aca8380 0 2px,transparent 3px) 0 0/157px 131px;
+ --atmosphere-motion:ambient-fog;--atmosphere-time:16s;--atmosphere-detail-motion:ambient-mist;--atmosphere-detail-time:22s;
+}
+:root[data-theme="reyna"]{
+ --atmosphere:repeating-radial-gradient(ellipse at 78% 35%,transparent 0 57px,#cb75f225 58px 59px,transparent 60px 87px),radial-gradient(ellipse at 76% 34%,#8031b268,transparent 59%);
+ --atmosphere-detail:radial-gradient(circle at 73% 41%,#ffc4ff4b,transparent 22%),radial-gradient(circle at 30% 77%,#af4bdb45,transparent 32%);
+ --atmosphere-motion:ambient-eye;--atmosphere-time:11s;--atmosphere-detail-motion:ambient-reyna-rays;--atmosphere-detail-time:17s;
+}
+:root[data-theme="omen"]{
+ --atmosphere:radial-gradient(ellipse at 76% 25%,#6673b358,transparent 43%),linear-gradient(108deg,transparent 16%,#222c603b 41%,transparent 78%);
+ --atmosphere-detail:repeating-linear-gradient(167deg,transparent 0 130px,#8eace46e 131px 132px,transparent 133px 176px);
+ --atmosphere-motion:ambient-omen;--atmosphere-time:18s;--atmosphere-detail-motion:ambient-veil;--atmosphere-detail-time:24s;
+}
+:root[data-theme="jett"]{
+ --atmosphere:repeating-linear-gradient(155deg,transparent 0 104px,#93c2e473 105px 106px,transparent 107px 169px),radial-gradient(ellipse at 81% 15%,#ffffffcf,transparent 49%);
+ --atmosphere-detail:linear-gradient(151deg,transparent 37%,#93cbf459 46%,#ffffffa4 47%,transparent 53%);
+ --atmosphere-motion:ambient-wind;--atmosphere-time:8s;--atmosphere-detail-motion:ambient-wind-streak;--atmosphere-detail-time:12s;
+}
+:root[data-theme="phoenix"]{
+ --atmosphere:radial-gradient(ellipse at 77% 82%,#ff8c504d,transparent 47%),radial-gradient(ellipse at 64% 21%,#8f362c5b,transparent 53%);
+ --atmosphere-detail:radial-gradient(circle,#ff8754b3 0 1px,transparent 2.2px) 0 0/113px 83px,radial-gradient(circle,#ffd19380 0 1px,transparent 2px) 0 0/173px 129px;
+ --atmosphere-motion:ambient-heat;--atmosphere-time:12s;--atmosphere-detail-motion:ambient-embers;--atmosphere-detail-time:18s;
+}
+:root[data-theme="neon"]{
+ --atmosphere:linear-gradient(125deg,transparent 26%,#33bdfa22 27% 27.5%,transparent 28% 48%,#37ddf74f 49% 51%,transparent 52% 69%,#4cd4fa24 70% 70.5%,transparent 71%);
+ --atmosphere-detail:linear-gradient(110deg,transparent 47%,#93f5ff68 48% 48.3%,transparent 49%),radial-gradient(ellipse at 89% 16%,#43dafa37,transparent 37%);
+ --atmosphere-motion:ambient-current;--atmosphere-time:9s;--atmosphere-detail-motion:ambient-neon-trace;--atmosphere-detail-time:7s;
+}
+:root[data-theme="cypher"]{
+ --atmosphere:repeating-radial-gradient(circle at 79% 37%,transparent 0 58px,#ddb88341 59px 60px,transparent 61px 94px),radial-gradient(ellipse at 78% 39%,#9a784750,transparent 53%);
+ --atmosphere-detail:conic-gradient(from 15deg at 79% 37%,transparent 0deg 270deg,#e7c5934a 321deg,transparent 324deg);
+ --atmosphere-motion:ambient-radar;--atmosphere-time:22s;--atmosphere-detail-motion:ambient-scan;--atmosphere-detail-time:19s;
+}
+:root[data-theme="killjoy"]{
+ --atmosphere:repeating-linear-gradient(60deg,transparent 0 85px,#c9d64e40 86px 87px,transparent 88px 123px),repeating-linear-gradient(120deg,transparent 0 85px,#78935036 86px 87px,transparent 88px 123px);
+ --atmosphere-detail:radial-gradient(circle,#e6da6f9b 0 2px,transparent 3px) 17px 32px/121px 115px,radial-gradient(ellipse at 74% 40%,#778d365b,transparent 59%);
+ --atmosphere-motion:ambient-lock;--atmosphere-time:14s;--atmosphere-detail-motion:ambient-lock-nodes;--atmosphere-detail-time:16s;
+}
+:root[data-theme="sage"]{
+ --atmosphere:repeating-linear-gradient(43deg,transparent 0 128px,#65aa9758 129px 131px,transparent 132px 170px),repeating-linear-gradient(133deg,transparent 0 149px,#9bd7c95b 150px 151px,transparent 152px 187px);
+ --atmosphere-detail:radial-gradient(ellipse at 71% 29%,#ffffffee,transparent 50%),radial-gradient(ellipse at 17% 67%,#75bfaa5f,transparent 51%);
+ --atmosphere-motion:ambient-crystal;--atmosphere-time:19s;--atmosphere-detail-motion:ambient-jade;--atmosphere-detail-time:16s;
+}
+:root[data-theme="astra"]{
+ --atmosphere:radial-gradient(ellipse at 65% 24%,#9568cf7f,transparent 51%),radial-gradient(ellipse at 86% 61%,#9d675053,transparent 43%);
+ --atmosphere-detail:radial-gradient(circle,#fff0cba6 0 1px,transparent 2px) 0 0/109px 83px,radial-gradient(circle,#d4b3ffa6 0 1.5px,transparent 3px) 26px 37px/173px 101px,radial-gradient(circle,#ffffffa6 0 1px,transparent 3px) 80px 62px/217px 151px;
+ --atmosphere-motion:ambient-nebula;--atmosphere-time:24s;--atmosphere-detail-motion:ambient-stars;--atmosphere-detail-time:33s;
+}
+@keyframes ambient-breathe{50%{opacity:calc(var(--atmosphere-spark,.52)*.56);transform:scale(1.07)}}
+@keyframes ambient-graphite{50%{transform:translate(-3%,2%) scale(1.04)}}
+@keyframes ambient-light{48%{transform:translate(7%,-2%) scale(1.07)}}
+@keyframes ambient-light-lines{50%{transform:translateX(-5%);opacity:.38}}
+@keyframes ambient-fog{52%{transform:translate(6%,-4%) scale(1.17)}}
+@keyframes ambient-mist{50%{transform:translate(-7%,-5%);opacity:.26}}
+@keyframes ambient-eye{44%{transform:scale(1.14,.86) rotate(-3deg)}}
+@keyframes ambient-reyna-rays{55%{opacity:.24;transform:translate(4%,-3%) scale(1.14)}}
+@keyframes ambient-omen{49%{transform:translateX(-8%) skewX(-7deg) scale(1.11)}}
+@keyframes ambient-veil{50%{opacity:.25;transform:translate(5%,4%) skewX(3deg)}}
+@keyframes ambient-wind{50%{transform:translate(6%,-4%)}}
+@keyframes ambient-wind-streak{50%{opacity:.31;transform:translate(9%,-6%)}}
+@keyframes ambient-heat{42%{transform:scale(1.16,1.02) translateY(-3%)}}
+@keyframes ambient-embers{50%{opacity:.34;transform:translate(-3%,-7%)}}
+@keyframes ambient-current{30%{transform:translateX(6%);opacity:.38}65%{transform:translateX(-4%) skewX(-3deg)}}
+@keyframes ambient-neon-trace{45%{transform:translateX(7%);opacity:.31}65%{transform:translateX(-2%)}}
+@keyframes ambient-radar{45%{opacity:.48;transform:scale(1.06)}}
+@keyframes ambient-scan{0%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}100%{transform:rotate(-14deg)}}
+@keyframes ambient-lock{52%{transform:translate(2%,2%) scale(1.055)}}
+@keyframes ambient-lock-nodes{32%{opacity:.28}61%{opacity:.64;transform:translateY(-2%)}}
+@keyframes ambient-crystal{50%{transform:scale(1.09) rotate(2deg)}}
+@keyframes ambient-jade{45%{transform:translate(2%,-3%);opacity:.38}}
+@keyframes ambient-nebula{50%{transform:translate(-3%,3%) scale(1.1) rotate(-2deg)}}
+@keyframes ambient-stars{54%{transform:translate(-3%,-6%) rotate(4deg)}}
+
+/* The home screen is a cover gallery. Text remains in normal flow. */
+.hero{min-height:315px;padding:clamp(20px,4.5vw,53px)}
+.hero h1{font-size:clamp(54px,8.15vw,102px);margin-bottom:10px}
+.hero h1 span{display:inline}
+.hero-copy{max-width:67%}
+.hero p{max-width:400px}
+.lobby-title{margin:19px 0 9px;font-size:clamp(19px,2.5vw,26px);letter-spacing:-.032em}
+.lobby-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.lobby-tile{
+  grid-column:span 2;position:relative;overflow:hidden;isolation:isolate;
+  display:flex;align-items:flex-end;min-width:0;min-height:193px;padding:12px;
+  color:#f3f7ff;background:var(--cover-base);border:1px solid var(--cover-line);border-radius:7px;text-decoration:none;
+}
+.lobby-tile:nth-child(n+4){grid-column:span 3;min-height:177px}
+.lobby-tile::before,.lobby-tile::after{content:"";position:absolute;inset:0;pointer-events:none}
+.lobby-tile::before{z-index:-3;background:radial-gradient(ellipse at 73% 27%,var(--cover-glow),transparent 66%),var(--cover-pattern)}
+.lobby-tile::after{z-index:-1;background:linear-gradient(0deg,#08101af5,transparent 76%),linear-gradient(100deg,#0b1421aa,transparent 80%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.lobby-tile:hover,.lobby-tile:focus-visible{border-color:var(--cover-label);box-shadow:inset 0 -2px var(--cover-label),0 8px 22px #0308106e}
+.lobby-tile:hover .cover-art,.lobby-tile:focus-visible .cover-art{transform:translateY(-4px) scale(1.045)}
+.cover-art{position:absolute;inset:0;z-index:-2;pointer-events:none;transition:transform .31s cubic-bezier(.2,.67,.28,1);transform-origin:73% 50%;overflow:hidden}
+.cover-image{position:absolute;object-fit:contain;filter:drop-shadow(0 8px 17px #060812c9);user-select:none}
+.cover-copy{min-width:0;padding-right:20px}
+.cover-copy strong{display:block;font-size:clamp(18px,2.3vw,27px);letter-spacing:-.04em;line-height:1.02}
+.cover-copy small{display:block;margin-top:5px;color:#d4ddec;font-size:12px;line-height:1.24}
+.lobby-tile .arrow{position:absolute;right:13px;bottom:16px;color:var(--cover-label)}
+.lobby-cards{--cover-base:#18182f;--cover-glow:#7567b9;--cover-line:#6e65a3;--cover-label:#cfb9fc;--cover-pattern:repeating-linear-gradient(134deg,transparent 0 35px,#d9c4ff29 36px 37px,transparent 38px 66px)}
+.cover-deck{position:absolute;right:23%;top:5%;width:clamp(68px,8vw,99px);height:67%;transform:rotate(13deg);border-radius:6px;border:1px solid #cbbaefc1;background:linear-gradient(135deg,#392d58,#22283d);box-shadow:0 7px 25px #0207148f}
+.cover-deck::before,.cover-deck::after{content:"";position:absolute;inset:5px;border:1px solid #a38bda64;border-radius:3px}
+.cover-deck::after{inset:37%;transform:rotate(45deg);background:#ab91e766}
+.cover-deck:nth-child(1){right:29%;top:11%;transform:rotate(-13deg)}
+.cover-deck:nth-child(2){right:26%;top:6%;transform:rotate(1deg)}
+.lobby-cards .cover-image{width:47%;height:99%;right:-1%;top:0;object-position:right top;opacity:.9}
+.lobby-agents{--cover-base:#142337;--cover-glow:#4878aa;--cover-line:#557d9f;--cover-label:#bce3fd;--cover-pattern:repeating-linear-gradient(104deg,transparent 0 51px,#9dc7f825 52px 53px,transparent 54px 65px)}
+.lobby-agents .cover-image{height:112%;width:51%;object-position:center top;right:6%;top:0}
+.lobby-agents .cover-image:nth-child(1){right:31%;top:12%;opacity:.8}
+.lobby-agents .cover-image:nth-child(2){right:-9%;top:7%;opacity:.8}
+.lobby-buy{--cover-base:#152b2e;--cover-glow:#447b72;--cover-line:#528678;--cover-label:#a1ecd8;--cover-pattern:repeating-radial-gradient(ellipse at 82% 27%,transparent 0 37px,#b4e9d539 38px 39px,transparent 40px 59px)}
+.lobby-buy .cover-image:first-child{width:76%;height:60%;right:4%;top:7%;transform:rotate(-14deg)}
+.lobby-buy .cover-image:nth-child(2){width:26%;height:48%;right:1%;top:32%;opacity:.79}
+.lobby-arsenal{--cover-base:#331d29;--cover-glow:#a9566b;--cover-line:#a8677a;--cover-label:#ffafba;--cover-pattern:repeating-linear-gradient(129deg,transparent 0 42px,#ffc1cc28 43px 44px,transparent 45px 67px)}
+.lobby-arsenal .cover-image{width:58%;height:50%;top:3%;right:8%;transform:rotate(-9deg)}
+.lobby-arsenal .cover-image:nth-child(2){top:33%;right:3%;transform:rotate(9deg);opacity:.85}
+.lobby-arsenal .cover-image:nth-child(3){width:34%;top:16%;right:54%;transform:rotate(-17deg);opacity:.73}
+.lobby-rooms{--cover-base:#242637;--cover-glow:#627d9e;--cover-line:#7887a6;--cover-label:#c9e1ff;--cover-pattern:repeating-radial-gradient(ellipse at 68% 27%,transparent 0 46px,#a8c1ef2c 47px 48px,transparent 49px 71px)}
+.lobby-rooms .cover-image{width:44%;height:125%;right:15%;top:-2%;object-position:center top}
+.lobby-rooms .cover-image:nth-child(2){right:35%;top:10%;opacity:.84}
+.lobby-rooms .cover-image:nth-child(3){right:-3%;top:12%;opacity:.78}
+.theme-audio-help{margin:0;color:var(--muted)}
+@media(max-width:900px){.lobby-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lobby-tile,.lobby-tile:nth-child(n+4){grid-column:auto;min-height:162px}.lobby-tile:last-child{grid-column:1/-1}.hero h1 span{display:block}}
+@media(max-width:480px){.hero{min-height:269px}.hero-copy{max-width:83%}.lobby-grid{gap:7px}.lobby-tile,.lobby-tile:nth-child(n+4){min-height:132px;padding:8px}.cover-copy{padding-right:11px}.cover-copy small{font-size:11px}.lobby-tile .arrow{right:8px;bottom:13px}.cover-deck{right:25%;width:50px}}
+html.motion-off[data-atmosphere] .site-atmosphere::before{animation:var(--atmosphere-motion) var(--atmosphere-time,15s) ease-in-out infinite!important}
+html.motion-off[data-atmosphere] .site-atmosphere::after{animation:var(--atmosphere-detail-motion,ambient-breathe) var(--atmosphere-detail-time,13s) ease-in-out infinite!important}
+:root[data-theme="light"]{--card-theme-motion:card-daybreak}
+:root[data-theme="viper"]{--card-theme-motion:card-drift}
+:root[data-theme="reyna"]{--card-theme-motion:card-aperture}
+:root[data-theme="omen"]{--card-theme-motion:card-shadow}
+:root[data-theme="jett"]{--card-theme-motion:card-glide}
+:root[data-theme="phoenix"]{--card-theme-motion:card-flare}
+:root[data-theme="neon"]{--card-theme-motion:card-current}
+:root[data-theme="cypher"]{--card-theme-motion:card-scan}
+:root[data-theme="killjoy"]{--card-theme-motion:card-assemble}
+:root[data-theme="sage"]{--card-theme-motion:card-crystal}
+:root[data-theme="astra"]{--card-theme-motion:card-orbit}
+.challenge-card.card-flip,.room-card.card-flip{animation-name:var(--card-theme-motion,readable-card)}
+@keyframes card-daybreak{from{opacity:0;transform:translateY(8px);filter:brightness(1.2)}to{opacity:1;transform:none;filter:none}}
+@keyframes card-drift{from{opacity:0;transform:translate(-9px,17px) scale(.98);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes card-aperture{from{opacity:0;transform:scale(.94);clip-path:inset(34% 28% round 20%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes card-shadow{from{opacity:0;transform:translateX(-18px);clip-path:polygon(0 0,69% 0,32% 100%,0 100%);filter:brightness(.76)}to{opacity:1;transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:none}}
+@keyframes card-glide{from{opacity:0;transform:translate(19px,-12px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes card-flare{from{opacity:0;transform:translateY(12px) scale(.965);filter:brightness(1.32)}to{opacity:1;transform:none;filter:none}}
+@keyframes card-current{from{opacity:0;transform:translateX(-22px) skewX(-4deg);clip-path:inset(0 26% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes card-scan{from{opacity:0;clip-path:inset(0 0 56% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes card-assemble{from{opacity:0;transform:scale(.93,.97);clip-path:inset(13% 9% round 8px)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes card-crystal{from{opacity:0;transform:translateY(13px);clip-path:polygon(15% 0,92% 0,100% 75%,89% 100%,0 100%,0 31%)}to{opacity:1;transform:none;clip-path:polygon(0 0,100% 0,100% 100%,100% 100%,0 100%,0 0)}}
+@keyframes card-orbit{from{opacity:0;transform:translate(-10px,9px) rotate(-5deg) scale(.95)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="site-atmosphere" aria-hidden="true"></div>
 <header class="wrap top">
   <a class="brand" data-nav="home" href="#home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M5 7h5l14 15h4m-6-6 6 6-6 5M5 25h5l5-6m4-5 5-6h4m-6-5 6 5-6 6" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Spike Shuffle</a>
   <nav aria-label="Рулетки">
@@ -550,13 +720,31 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--spike)}
       </div>
       <div class="hero-art" aria-hidden="true"><img id="hero-portrait" alt=""><img id="hero-mark" class="hero-mark" alt="" hidden></div>
     </div>
-    <div class="launchers">
-      <a class="launch" href="#challenge"><span class="symbol" aria-hidden="true">◇</span><span><strong>Челленджи</strong><small>Три уровня сложности</small></span><span class="arrow" aria-hidden="true"></span></a>
-      <a class="launch agent-theme" href="#agent"><span class="symbol" aria-hidden="true">◎</span><span><strong>Агенты</strong><small>Рулетка и выбор вручную</small></span><span class="arrow" aria-hidden="true"></span></a>
-      <a class="launch buy-theme" href="#buy"><span class="symbol" aria-hidden="true">⌁</span><span><strong>Закуп</strong><small>Кредиты, оружие и способности</small></span><span class="arrow" aria-hidden="true"></span></a>
-      <a class="launch arsenal-theme" href="#arsenal"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Арсенал</strong><small>Пять пушек за матч</small></span><span class="arrow" aria-hidden="true"></span></a>
-      <a class="launch rooms-theme" href="#rooms"><span class="symbol" aria-hidden="true">◈</span><span><strong>Комнаты</strong><small>Челленджи на 2–5 игроков</small></span><span class="arrow" aria-hidden="true"></span></a>
-    </div>
+    <section aria-labelledby="lobby-title">
+      <h2 class="lobby-title" id="lobby-title">Что сыграем?</h2>
+      <div class="lobby-grid">
+        <a class="lobby-tile lobby-cards" href="#challenge">
+          <div class="cover-art" id="cover-challenge" aria-hidden="true"><i class="cover-deck"></i><i class="cover-deck"></i><i class="cover-deck"></i></div>
+          <div class="cover-copy"><strong>Челленджи</strong><small>Соло или дуо · три сложности</small></div><span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a class="lobby-tile lobby-agents" href="#agent">
+          <div class="cover-art" id="cover-agent" aria-hidden="true"></div>
+          <div class="cover-copy"><strong>Агенты</strong><small>Рандомный пик</small></div><span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a class="lobby-tile lobby-buy" href="#buy">
+          <div class="cover-art" id="cover-buy" aria-hidden="true"></div>
+          <div class="cover-copy"><strong>Закуп</strong><small>Оружие и обилки по бюджету</small></div><span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a class="lobby-tile lobby-arsenal" href="#arsenal">
+          <div class="cover-art" id="cover-arsenal" aria-hidden="true"></div>
+          <div class="cover-copy"><strong>Арсенал</strong><small>Пять пушек за матч</small></div><span class="arrow" aria-hidden="true"></span>
+        </a>
+        <a class="lobby-tile lobby-rooms" href="#rooms">
+          <div class="cover-art" id="cover-rooms" aria-hidden="true"></div>
+          <div class="cover-copy"><strong>Комнаты</strong><small>Челленджи на 2–5 игроков</small></div><span class="arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
   </section>
   <section data-page="challenge" aria-labelledby="challenge-title" hidden>
     <header class="page-head"><span class="symbol" aria-hidden="true">◇</span><div><h1 id="challenge-title" tabindex="-1">Челленджи</h1><p>Карточка активируется после ролла или выбора из двух.</p></div></header>
@@ -701,12 +889,13 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--spike)}
       </section>
       <section class="panel settings-pane" aria-labelledby="motion-title">
         <h2 id="motion-title">Движение и звук</h2>
-        <label>Анимации<select id="motion" class="field"><option value="auto">Как в системе</option><option value="on">Всегда включены</option><option value="off">Выключены</option></select></label>
+        <label>Анимации интерфейса<select id="motion" class="field"><option value="auto">Как в системе</option><option value="on">Всегда включены</option><option value="off">Выключены</option></select></label>
         <p id="motion-info" class="hint" role="status"></p>
+        <label class="option-row"><input id="background-motion" type="checkbox"> Анимированный фон темы</label>
         <div class="option-row"><button id="motion-test" type="button" class="secondary">Тест анимации</button><span id="motion-tile" class="motion-tile" aria-hidden="true">◇</span></div>
         <label class="option-row"><input id="sound-toggle" type="checkbox"> Звуки сайта</label>
         <label>Громкость <output id="sound-value" for="sound-volume"></output><input id="sound-volume" type="range" min="0" max="100" step="5"></label>
-        <button id="sound-test" type="button" class="secondary">Тест звука</button>
+        <button id="sound-test" type="button" class="secondary">Прослушать тему</button>
       </section>
     </div>
   </section>
@@ -894,6 +1083,7 @@ function motionEnabled() {
 function updateMotion() {
   document.documentElement.classList.toggle("motion-off",!motionEnabled());
   el("motion").value = motionMode;
+  updateAtmosphere();
   const system = reducedMotion.matches ? "система просит уменьшить движение" : "система разрешает движение";
   el("motion-info").textContent = "Эффекты "+(motionEnabled() ? "включены" : "выключены")+" · "+system+".";
 }
@@ -907,6 +1097,7 @@ const pending = new Map();
 const themes=Object.freeze({"graphite":{"name":"Графит","accent":"#ed8d97","bg":"#090d14","preview":["#151d2a","#303e50"]},"light":{"name":"Светлая","accent":"#b53451","bg":"#e1e7ef","preview":["#e4edf7","#bccfe5"],"light":true},"viper":{"name":"Viper · Токсин","agent":"Viper","ability":"Poison Cloud","accent":"#a7e764","bg":"#070e0e","preview":["#10201c","#2f5837"]},"reyna":{"name":"Reyna · Взгляд","agent":"Reyna","ability":"Leer","accent":"#e9a0f3","bg":"#100a17","preview":["#24102d","#4e2760"]},"omen":{"name":"Omen · Тень","agent":"Omen","ability":"Dark Cover","accent":"#aab6ff","bg":"#080a19","preview":["#11152d","#30375d"]},"jett":{"name":"Jett · Порыв","agent":"Jett","ability":"Tailwind","accent":"#2d6995","bg":"#e8f3fa","preview":["#edf8fc","#a9c9df"],"light":true},"phoenix":{"name":"Phoenix · Жар","agent":"Phoenix","ability":"Blaze","accent":"#ffa067","bg":"#190c0a","preview":["#271415","#804128"]},"neon":{"name":"Neon · Импульс","agent":"Neon","ability":"Overdrive","accent":"#64eafb","bg":"#06121d","preview":["#082033","#145775"]},"cypher":{"name":"Cypher · Пески","agent":"Cypher","ability":"Spycam","accent":"#f3ce9b","bg":"#18130f","preview":["#252320","#61533e"]},"killjoy":{"name":"Killjoy · Механизм","agent":"Killjoy","ability":"Lockdown","accent":"#f0df6b","bg":"#14150d","preview":["#222318","#525132"]},"sage":{"name":"Sage · Нефрит","agent":"Sage","ability":"Barrier Orb","accent":"#25756d","bg":"#e2f0e9","preview":["#e8f4eb","#b4dace"],"light":true},"astra":{"name":"Astra · Созвездие","agent":"Astra","ability":"Cosmic Divide","accent":"#ffdc8d","bg":"#150b2c","preview":["#1e1241","#674776"]}});
 let theme=Object.hasOwn(themes,stored.theme)?stored.theme:"graphite";
 let compactMode=stored.compactMode===true;
+let backgroundMotion=stored.backgroundMotion!==false;
 let soundOn=stored.soundOn===true;
 let volume=Number.isFinite(stored.volume)?Math.max(0,Math.min(100,stored.volume)):45;
 let personalPoints=Number.isSafeInteger(stored.personalPoints)&&stored.personalPoints>=0?stored.personalPoints:0;
@@ -967,34 +1158,93 @@ function updateSettings(animate=false){
   if(motif?.icon)ornament.src=motif.icon;
 }
 
-const cueSounds={
-  roll:[[0,287,195,.081,"sine",.18]],
-  bought:[[0,280,264,.09,"sine",.16],[.065,398,370,.12,"sine",.13]],
-  completed:[[0,330,330,.17,"sine",.19],[.08,440,450,.17,"sine",.19],[.16,580,540,.21,"triangle",.11]],
-  finale:[[0,153,39,.49,"sine",.52],[.12,392,263,.24,"triangle",.10]]
+const soundThemes={
+  graphite:{shape:"sine",frequency:264,steps:[1,.74,1.19],spacing:.072,decay:.12,bend:.83,filter:2400},
+  light:{shape:"sine",frequency:521,steps:[1,1.25,1.5],spacing:.051,decay:.17,bend:.99,filter:4300},
+  viper:{shape:"triangle",frequency:142,steps:[1,.73,.59],spacing:.078,decay:.24,bend:.57,filter:560},
+  reyna:{shape:"triangle",frequency:306,steps:[1,1.41,.8],spacing:.083,decay:.23,bend:.77,filter:1650},
+  omen:{shape:"sine",frequency:92,steps:[1,1.22,.93],spacing:.134,decay:.35,bend:.66,filter:630},
+  jett:{shape:"sine",frequency:679,steps:[.72,1,1.68],spacing:.031,decay:.092,bend:1.31,filter:5400},
+  phoenix:{shape:"triangle",frequency:221,steps:[.83,1.25,1.51],spacing:.047,decay:.14,bend:1.18,filter:2300},
+  neon:{shape:"square",frequency:432,steps:[1,1.28,1.74],spacing:.038,decay:.062,bend:1.21,filter:920},
+  cypher:{shape:"sine",frequency:614,steps:[1,.92,.62],spacing:.106,decay:.09,bend:.96,filter:3400},
+  killjoy:{shape:"square",frequency:268,steps:[.86,1.42,1.42],spacing:.068,decay:.1,bend:1,filter:800},
+  sage:{shape:"sine",frequency:366,steps:[1,1.5,2],spacing:.101,decay:.32,bend:1.025,filter:2600},
+  astra:{shape:"triangle",frequency:178,steps:[1,1.495,2.015],spacing:.128,decay:.35,bend:.94,filter:1300}
+};
+const soundPhrases={
+  roll:{notes:[0],volume:.22,duration:.68,pitch:.92},
+  bought:{notes:[0,1],volume:.24,duration:.74,pitch:1.12},
+  completed:{notes:[0,1,2],volume:.27,duration:1,pitch:1.17},
+  finale:{notes:[2,0,1],volume:.27,duration:1.5,pitch:.58}
 };
 function playCue(type){
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio||!soundOn||!volume)return;
+  const voice=soundThemes[theme]??soundThemes.graphite;
+  const phrase=soundPhrases[type];
+  if(!phrase)return;
   try{
     audioContext??=new Audio();
     if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
     const base=audioContext.currentTime+.009;
-    for(const [lag,from,to,length,wave,strength] of cueSounds[type]){
+    phrase.notes.forEach((step,index)=>{
       const source=audioContext.createOscillator();
+      const filter=audioContext.createBiquadFilter();
       const amp=audioContext.createGain();
-      const at=base+lag;
-      source.type=wave;
-      source.frequency.setValueAtTime(from,at);
-      source.frequency.exponentialRampToValueAtTime(to,at+length);
+      const at=base+voice.spacing*index;
+      const length=voice.decay*phrase.duration;
+      const frequency=voice.frequency*voice.steps[step]*phrase.pitch;
+      const attack=Math.min(.028,length*.24);
+      source.type=voice.shape;
+      source.frequency.setValueAtTime(frequency,at);
+      source.frequency.exponentialRampToValueAtTime(frequency*voice.bend,at+length);
+      filter.type="lowpass";
+      filter.frequency.value=voice.filter;
       amp.gain.setValueAtTime(.0001,at);
-      amp.gain.exponentialRampToValueAtTime(strength*volume/100,at+.014);
+      const strength=phrase.volume*volume/100*(voice.shape==="square"?.54:1);
+      amp.gain.exponentialRampToValueAtTime(strength,at+attack);
       amp.gain.exponentialRampToValueAtTime(.0001,at+length);
-      source.connect(amp).connect(audioContext.destination);
+      source.connect(filter).connect(amp).connect(audioContext.destination);
       source.start(at);
       source.stop(at+length+.005);
-    }
+    });
   }catch{ /* Sounds are optional. */ }
+}
+function updateAtmosphere(){
+  const animate=backgroundMotion&&!document.hidden&&(!reducedMotion.matches||motionMode==="on");
+  document.documentElement.toggleAttribute("data-atmosphere",animate);
+  el("background-motion").checked=backgroundMotion;
+}
+function renderLobbyArt(){
+  const picks={
+    "cover-challenge":[["agent","Gekko"]],
+    "cover-agent":[["agent","Jett"],["agent","Reyna"],["agent","Omen"]],
+    "cover-buy":[["weapon","Phantom"],["shield","Regen Shield"]],
+    "cover-arsenal":[["weapon","Vandal"],["weapon","Operator"],["weapon","Sheriff"]],
+    "cover-rooms":[["agent","Cypher"],["agent","Killjoy"],["agent","Sage"]]
+  };
+  const art=(type,name)=>{
+    if(type==="agent"){
+      const agent=byName(name);
+      return agent?.portrait??agent?.icon;
+    }
+    const list=type==="weapon"?catalog.weapons:catalog.shields;
+    const fallback=type==="shield"?list.find(item=>item.name.toLowerCase().includes("реген"))??list[0]:null;
+    return (list.find(item=>item.name===name)??fallback)?.icon;
+  };
+  for(const [id,pictures] of Object.entries(picks)){
+    const target=el(id);
+    for(const [type,name] of pictures){
+      const url=art(type,name);
+      if(!url)continue;
+      const image=node("img","cover-image");
+      image.src=url;
+      image.alt="";
+      image.decoding="async";
+      target.append(image);
+    }
+  }
 }
 
 function challengeButton(text,kind,action){
@@ -1052,11 +1302,17 @@ function bindSettings(){
   for(const option of document.querySelectorAll('[name="site-theme"]'))option.addEventListener("change",()=>{
     theme=option.value;
     updateSettings(true);persist();
+    playCue("bought");
   });
   el("compact-mode").addEventListener("change",e=>{
     compactMode=e.target.checked;
     updateSettings();persist();
   });
+  el("background-motion").addEventListener("change",e=>{
+    backgroundMotion=e.target.checked;
+    updateAtmosphere();persist();
+  });
+  document.addEventListener("visibilitychange",updateAtmosphere);
   el("sound-toggle").addEventListener("change",e=>{
     soundOn=e.target.checked;
     persist();
@@ -1075,11 +1331,12 @@ function bindSettings(){
     }
     playCue("completed");
   });
+  renderLobbyArt();
   updateSettings();
 }
 
 function persist() {
-  try { localStorage.setItem(stateKey,JSON.stringify({agent:currentAgent?.name,card:activeCard?.id,motion:motionMode,arsenal,theme,compactMode,soundOn,volume,personalPoints,completedCard,lastCards})); }
+  try { localStorage.setItem(stateKey,JSON.stringify({agent:currentAgent?.name,card:activeCard?.id,motion:motionMode,arsenal,theme,compactMode,backgroundMotion,soundOn,volume,personalPoints,completedCard,lastCards})); }
   catch { /* The site still works when storage is unavailable. */ }
 }
 function node(tag,className,content) {
